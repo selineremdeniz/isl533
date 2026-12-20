@@ -39,6 +39,22 @@ python scripts/run_pipeline.py --raw data/raw/haziran2026.csv.gz \
 
 icao24 olmayan örnek veride deneme için: `--default-type A320`.
 
+### Uçuş bazında özellik dosyasıyla (Ekim 2026 parquet)
+
+Repodaki `istanbul_flights_features_oct2026.parquet` nokta bazında yörünge değil,
+her satırı bir iniş uçuşu olan özet tablodur (23.216 uçuş). `run_pipeline.py` bunu
+işleyemez; bunun yerine:
+
+```bash
+python scripts/run_features.py --features istanbul_flights_features_oct2026.parquet \
+    --aircraft-db data/raw/aircraft_db.csv
+```
+
+Çıktı `data/processed/flights_fuel.parquet`: girdi sütunları + `typecode`, `openap_type`,
+uçak özellikleri ve yaklaşık `fuel_kg`, `fuel_per_min`, `fuel_per_km`. Yakıt iki parçalı
+iniş profiliyle tahmin edilir (doğrudan mesafe kadar alçalma + fazladan süre
+`HOLD_ALT_FT` irtifasında yatay uçuş); varsayımlar betiğin başında.
+
 Hat her günü ayrı işlediği için bellek kullanımı gün başına sınırlı kalır. Örnek gün
 (1 milyon satır) yaklaşık 1 dakikada işleniyor; 1 ay için ~30 dakika beklenir.
 
