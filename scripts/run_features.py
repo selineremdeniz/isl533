@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import sys
+import warnings
 from pathlib import Path
 
 import numpy as np
@@ -29,6 +30,9 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from yakit import aircraft  # noqa: E402
 from yakit.fuel import _ff  # noqa: E402
+
+warnings.filterwarnings("ignore")  # OpenAP'in tekrar eden uyarıları
+np.seterr(all="ignore")
 
 MS2KT = 1.94384
 ALT_TOP_FT = 25_000   # bölgeye giriş irtifası varsayımı (kutu tavanı ~10 km)

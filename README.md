@@ -46,6 +46,7 @@ her satırı bir iniş uçuşu olan özet tablodur (23.216 uçuş). `run_pipelin
 işleyemez; bunun yerine:
 
 ```bash
+python scripts/get_aircraft_db.py        # data/raw/aircraft_db.csv (icao24 → tip)
 python scripts/run_features.py --features istanbul_flights_features_oct2026.parquet \
     --aircraft-db data/raw/aircraft_db.csv
 ```
